@@ -1,0 +1,77 @@
+{
+  "name": "gmail-mcp-server",
+  "version": "0.3.2",
+  "description": "Gmail MCP Server with Agentic Workflow - Model Context Protocol v0.7",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "setup-auth": "node setup-auth.js",
+    "simple-setup": "node simple-setup.js",
+    "test-auth": "node test-auth.js",
+    "validate": "node setup-auth.js --validate",
+    "docker:build": "docker build -t gmail-mcp:0.3.2 .",
+    "docker:run": "docker-compose up gmail-mcp",
+    "docker:logs": "docker-compose logs -f gmail-mcp",
+    "test": "npm run test-auth && npm run validate",
+    "health-check": "curl -f http://localhost:8200/ || exit 1",
+    "metrics": "curl -s http://localhost:8200/metrics"
+  },
+  "keywords": [
+    "gmail",
+    "mcp",
+    "model-context-protocol",
+    "email",
+    "automation",
+    "qwen",
+    "agents",
+    "smolagents",
+    "imap",
+    "smtp",
+    "oauth2"
+  ],
+  "dependencies": {
+    "@google-cloud/local-auth": "^2.1.0",
+    "@googleapis/gmail": "^4.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "googleapis": "^133.0.0",
+    "helmet": "^7.2.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "your-repo-url"
+  },
+  "bugs": {
+    "url": "your-repo-url/issues"
+  },
+  "homepage": "your-repo-url#readme",
+  "author": "Your Name <your.email@example.com>",
+  "license": "MIT",
+  "config": {
+    "port": 8200,
+    "gmail_api_version": "v1",
+    "mcp_protocol_version": "0.7"
+  },
+  "healthcheck": {
+    "test": [
+      "CMD",
+      "curl",
+      "-f",
+      "http://localhost:8200/"
+    ],
+    "interval": "30s",
+    "timeout": "10s",
+    "retries": 3,
+    "start_period": "5s"
+  }
+}

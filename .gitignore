@@ -1,0 +1,44 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+ven/
+**/venv/
+**/ven/
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Node dependencies
+node_modules/
+**/node_modules/
+
+# Secrets and credentials
+Secrets/
+**/client_secret.json
+**/token.json
+**/token.pickle
+**/encrypted_token.json
+**/aes.key
+
+# Databases and local data
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated email/data outputs
+Agents/*.json
+Persistence/*.json
+
+# Logs
+*.log
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/

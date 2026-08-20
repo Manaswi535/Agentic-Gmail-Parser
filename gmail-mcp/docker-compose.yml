@@ -1,0 +1,10 @@
+version: '3.9'
+services:
+  gmail-mcp:
+    build: ./gmail-mcp
+    ports:
+      - "8200:8200"
+    volumes:
+      - ./Secrets:/secrets
+    environment:
+      - GOOGLE_CLIENT_SECRET_FILE=/secrets/client_secret.json
